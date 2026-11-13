@@ -1,0 +1,30 @@
+# --- Dados e pesos: nunca versionar (dataset não pode ser publicado) ---
+data/
+outputs/
+runs/
+*.h5
+*.keras
+*.npy
+*.npz
+
+# --- Imagens: só entram se forem liberadas explicitamente (em docs/figures/) ---
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+!docs/figures/**
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Segredos ---
+.env
