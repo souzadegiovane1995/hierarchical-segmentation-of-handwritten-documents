@@ -7,7 +7,7 @@ name = "segdoc"
 dynamic = ["version"]
 description = "Segmentação hierárquica de documentos manuscritos históricos (regiões, linhas e palavras)."
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["numpy", "pillow", "tqdm"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
