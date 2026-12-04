@@ -28,3 +28,4 @@ dist/
 
 # --- Segredos ---
 .env
+.venv/
