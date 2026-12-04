@@ -7,7 +7,7 @@ name = "segdoc"
 dynamic = ["version"]
 description = "Segmentação hierárquica de documentos manuscritos históricos (regiões, linhas e palavras)."
 requires-python = ">=3.11"
-dependencies = ["numpy", "pillow", "tqdm", "scikit-learn", "opencv-python"]
+dependencies = ["numpy", "pillow", "tqdm", "scikit-learn", "opencv-python", "albumentations>=2"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
@@ -20,3 +20,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
