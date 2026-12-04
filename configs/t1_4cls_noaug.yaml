@@ -1,0 +1,18 @@
+# Teste 1 da dissertação: 4 classes, sem augmentation
+name: t1_4cls_noaug
+num_classes: 4
+augmentation: false
+class_weights: [0.5, 2.5, 3.0, 6.0]   # bg, nm, rg, dc
+
+image_size: 512
+batch_size: 2
+epochs: 250
+learning_rate: 1.0e-4
+val_fraction: 0.2
+init_seed: 42                          # HeNormal fixo, como no original
+
+early_stopping_patience: 24
+lr_plateau:
+  factor: 0.5
+  patience: 10
+  min_lr: 1.0e-7
