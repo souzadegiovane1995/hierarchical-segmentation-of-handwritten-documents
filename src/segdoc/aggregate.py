@@ -14,6 +14,7 @@ def load_runs(runs_dir) -> list[dict]:
     # o nome da pasta termina com data e hora, então a ordem alfabética é a cronológica
     for path in sorted(Path(runs_dir).glob("*/results.json")):
         run = json.loads(path.read_text(encoding="utf-8"))
+        run["run_dir"] = str(path.parent)
         latest[(run["config"], run["seed"])] = run
     return list(latest.values())
 
