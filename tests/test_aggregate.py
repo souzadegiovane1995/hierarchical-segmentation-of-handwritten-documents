@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from segdoc.aggregate import load_runs, mean_confusion, table9
+from segdoc.aggregate import load_runs, mean_confusion, median_run, table9
 
 
 def write_run(root, folder, config, seed, iou_test, cm=((9, 1), (0, 10))):
@@ -41,3 +41,11 @@ def test_mean_confusion_in_percent(tmp_path):
     mean, std = mean_confusion(load_runs(tmp_path), "t1")
     assert np.allclose(mean, [[80, 20], [0, 100]], atol=1e-3)
     assert std[0, 0] == pytest.approx(np.std([90, 70], ddof=1), abs=1e-3)
+
+
+def test_median_run(tmp_path):
+    for seed, iou in [(42, 0.82), (7, 0.80), (123, 0.84)]:
+        write_run(tmp_path, f"t2_seed{seed}_20261208_100000", "t2", seed, iou)
+    assert median_run(load_runs(tmp_path), "t2")["seed"] == 42
+    with pytest.raises(ValueError):
+        median_run(load_runs(tmp_path), "t9")

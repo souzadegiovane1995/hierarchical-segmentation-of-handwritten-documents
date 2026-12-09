@@ -46,3 +46,12 @@ def mean_confusion(runs: list[dict], config: str, test_key: str = "test_final_mo
                 for r in runs if r["config"] == config]
     stack = np.stack(matrices)
     return stack.mean(axis=0), stack.std(axis=0, ddof=1) if len(matrices) > 1 else np.zeros_like(stack[0])
+
+
+def median_run(runs: list[dict], config: str, test_key: str = "test_final_model") -> dict:
+    """Execução com o IoU de teste mediano da configuração (critério usado na dissertação
+    para escolher o modelo das etapas de linhas e palavras)."""
+    group = sorted((r for r in runs if r["config"] == config), key=lambda r: r[test_key]["iou"])
+    if not group:
+        raise ValueError(f"Nenhuma execução da configuração {config}")
+    return group[(len(group) - 1) // 2]
